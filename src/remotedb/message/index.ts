@@ -55,7 +55,6 @@ type ResponseType<T> = T extends Response ? T : never;
 type Data<T> = ReturnType<(typeof responseTransform)[ResponseType<T>]>;
 
 async function readArguments(stream: PromiseReadable<any>, count: number, types: Buffer) {
-  // 06. Read all argument fields in
   const args: Field[] = Array.from({length: count});
 
   for (let i = 0; i < count; ++i) {
@@ -109,6 +108,7 @@ export class Message<T extends MessageType = MessageType> {
     // 05. Read argument list
     const argList = await readField(stream, FieldType.Binary);
 
+    // 06. Read all argument fields in
     const args = await readArguments(stream, argCount.value, argList.value);
 
     if (messageType.value !== expect) {
