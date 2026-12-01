@@ -40,7 +40,8 @@ const convertArtwork = (args: Field[]) => args[3].value as Buffer;
  */
 const convertBeatGrid = (args: Field[]): BeatGrid => {
   const BEATGRID_START = 0x14;
-  const data = (args[3].value as Buffer).slice(BEATGRID_START);
+  const payload = args[3].value as Buffer;
+  const data = payload.slice(BEATGRID_START);
 
   type Count = BeatGrid[number]['count'];
 
@@ -94,7 +95,8 @@ const convertWaveformDetailed = (args: Field[]): WaveformDetailed => {
 const convertWaveformHD = (args: Field[]): WaveformHD => {
   // TODO: Verify this 0x34 offset is correct
   const WAVEFORM_START = 0x34;
-  const data = (args[3].value as Buffer).slice(WAVEFORM_START);
+  const payload = args[3].value as Buffer;
+  const data = payload.slice(WAVEFORM_START);
 
   // TODO: This response is also used for the HD waveform previews, however
   // those have a much more complex data structure.

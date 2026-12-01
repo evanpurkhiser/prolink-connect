@@ -414,16 +414,16 @@ async function getPlaylist(opts: PlaylistQueryOpts) {
     playlistItems.push(item);
   }
 
-  const folders: entities.Playlist[] = (playlistItems as Array<Item<ItemType.Folder>>)
-    .filter(item => item.type === ItemType.Folder)
+  const folders: entities.Playlist[] = playlistItems
+    .filter((item): item is Item<ItemType.Folder> => item.type === ItemType.Folder)
     .map(({id, name}) => ({isFolder: true, id, name, parentId}));
 
-  const playlists: entities.Playlist[] = (playlistItems as Array<Item<ItemType.Playlist>>)
-    .filter(item => item.type === ItemType.Playlist)
+  const playlists: entities.Playlist[] = playlistItems
+    .filter((item): item is Item<ItemType.Playlist> => item.type === ItemType.Playlist)
     .map(({id, name}) => ({isFolder: false, id, name, parentId}));
 
-  const trackEntries = (playlistItems as Array<Item<ItemType.TrackTitle>>).filter(
-    item => item.type === ItemType.TrackTitle,
+  const trackEntries = playlistItems.filter(
+    (item): item is Item<ItemType.TrackTitle> => item.type === ItemType.TrackTitle,
   );
 
   return {folders, playlists, trackEntries};
