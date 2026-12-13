@@ -41,7 +41,8 @@
     "lint": "oxlint src/ tests/",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "preversion": "pnpm lint; pnpm test"
+    "preversion": "pnpm lint; pnpm test",
+    "deploy": "cf deploy ./docs"
   },
   "dependencies": {
     "@sentry/node": "^6.4.1",
@@ -68,6 +69,7 @@
     "@evanpurkhiser/oxc-config": "^0.28.0",
     "@types/retry": "^0.12.5",
     "@types/stream-buffers": "^3.0.8",
+    "cf": "1.1.0",
     "oxfmt": "^0.47.0",
     "oxlint": "^1.62.0",
     "signale": "^1.4.0",

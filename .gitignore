@@ -2,3 +2,5 @@ lib
 docs
 
 node_modules/
+
+.cloudflare/
